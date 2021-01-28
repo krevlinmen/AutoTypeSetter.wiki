@@ -13,7 +13,13 @@ Can be used in any properties from the configuration file.
 | transparentPixelsLocked | boolean | Edit only opaque portions of the layer. |
 | pixelsLocked | boolean | Pixels can't be edited (with a Paint Brush for example). |
 | positionLocked | boolean | Layer can't be moved. |
+| opacity | number | Layer opacity. Range from 0 to 100. |
+| blendMode | number | Layer blend mode. See [Documentation](#Documentation) for options. |
+| grouped | boolean | Layer clipping mask. **Don't work on folders.** |
+
 | border | string | Not yet implemented |
+
+
 
 ### Text Properties
 
