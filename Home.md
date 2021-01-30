@@ -2,27 +2,27 @@
 
 ## How the program works?
 
-1. Select a folder (see [selectAllFiles](#Main%20Properties)) containing the files we want, including:
+1. Select a folder (see [selectAllFiles](#Main-Properties)) containing the files we want, including:
 
    - Image Files `.png` `.jpg` `.jpeg` `.psd` `.psb`
 
    - A text file `.txt`, containing all the text to insert in the images.
 
-2. The program read the text file, recognizing [Page Identifiers](#Main%20Properties). Each time a page is identified, the text below is saved in memory. If not a single page was identified, the program does absolutely nothing.
+2. The program read the text file, recognizing [Page Identifiers](#Main-Properties). Each time a page is identified, the text below is saved in memory. If not a single page was identified, the program does absolutely nothing.
 
    - In case you have a image open, and selected **ONLY** a text file, everything in the file is used.
 
 3. The program starts to open every image file and does the following:
 
-   - If [disableStarterLayer](#Main%20Properties) is `false`, layers in [starterLayerFormats](#Main%20Properties) will be created, and formatted.
+   - If [disableStarterLayer](#Main-Properties) is `false`, layers in [starterLayerFormats](#Main-Properties) will be created, and formatted.
 
-   - A [groupLayer](#Main%20Properties) will be created _OR_ selected (see [alwaysCreateGroup](#Main%20Properties))
+   - A [groupLayer](#Main-Properties) will be created _OR_ selected (see [alwaysCreateGroup](#Main-Properties))
 
-   - For each text line saved for this page, a text layer will be created inside the folder. It will be formatted as in [defaultTextFormat](#Main%20Properties) _OR_ one of the [customTextFormats](#Main%20Properties) objects, if this line is identified the [lineIdentifierPrefix](#Text%20Properties). If a line starts with [ignoreCustomWith](#Main%20Properties), the line will **ALWAYS** be formatted as in [defaultTextFormat](#Main%20Properties).
+   - For each text line saved for this page, a text layer will be created inside the folder. It will be formatted as in [defaultTextFormat](#Main-Properties) _OR_ one of the [customTextFormats](#Main-Properties) objects, if this line is identified the [lineIdentifierPrefix](#Text-Properties). If a line starts with [ignoreCustomWith](#Main-Properties), the line will **ALWAYS** be formatted as in [defaultTextFormat](#Main-Properties).
 
 ## Configuration File
 
-The configuration file is a `JSON` file, used in the program to save external user options. Here is a [Example File](#Example%20Configuration%20File) or you can open the default configuration file given to see how things are organized.
+The configuration file is a `JSON` file, used in the program to save external user options. Here is a [Example File](#Example-Configuration-File) or you can open the default configuration file given to see how things are organized.
 
 ## Main Properties
 
@@ -33,15 +33,15 @@ The configuration file is a `JSON` file, used in the program to save external us
 | ignorePageNumber        |                boolean                 |       `true`        | This will make the program _read_ the number between `pageIdentifierPrefix` and `pageIdentifierSuffix` (ignoring spaces) and try to find a file with the correspondent number to use.                                                                                      |
 | prioritizePSD           |                boolean                 |       `false`       | When ambiguous files are selected _(Example: `01.png` and `1.psd`)_, we select the file to use based on a list of priorities based on file extensions: `'.png', '.jpg', '.jpeg', '.psd', '.psb'`. When `prioritizePSD` is _true_, we will prioritize the PSD and PSB files |
 | selectAllFiles          |                boolean                 |       `false`       | Instead of selecting a folder containing files, select all files you want, including the text file.                                                                                                                                                                        |
-| alwaysCreateGroup       |                boolean                 |       `false`       | If this is true, it will **ALWAYS** create a folder by the name in [groupLayer.name](#Main%20Properties). If false, it will create only if it doesn't exists yet.                                                                                                          |
-| ignoreCustomWith        |                 string                 |        `""`         | A line starting with this, will **ALWAYS** be formatted as in [defaultTextFormat](#Main%20Properties). A blank string `""` will deactivate this.                                                                                                                           |
+| alwaysCreateGroup       |                boolean                 |       `false`       | If this is true, it will **ALWAYS** create a folder by the name in [groupLayer.name](#Main-Properties). If false, it will create only if it doesn't exists yet.                                                                                                          |
+| ignoreCustomWith        |                 string                 |        `""`         | A line starting with this, will **ALWAYS** be formatted as in [defaultTextFormat](#Main-Properties). A blank string `""` will deactivate this.                                                                                                                           |
 | columnGroup             |                boolean                 |       `false`       | If `true`, every column of text, will be in a separated group.                                                                                                                                                                                                             |
 | disableStarterLayer     |                boolean                 |       `false`       | Disable `starterLayerFormats` functions.                                                                                                                                                                                                                                   |
 | disableCustomFormatting |                boolean                 |       `false`       | Disable `customTextFormats` functions.                                                                                                                                                                                                                                     |
-| groupLayer              |    [LFO](#Layer%20Format%20Object)     | `{ name: "Types" }` | This [LFO object](#Layer%20Format%20Object) will control how the folder layer is formatted. If it have no name, it will use the default one. If a property is not included, it will use default ones from [Common Properties](#Common%20Properties).                       |
-| defaultTextFormat       |    [LFO](#Layer%20Format%20Object)     |        `{}`         | This [LFO object](#Layer%20Format%20Object) will control how the text will be formatted as default. If a property is not included, it will use default ones from [Common Properties](#Common%20Properties) and [Text Properties](#Text%20Properties).                      |
-| customTextFormats       | Array<[LFO](#Layer%20Format%20Object)> |        `[]`         | This is an array `[]` containing one or more [LFO objects](#Layer%20Format%20Object). Control specific text formats to automatically be used.                                                                                                                              |
-| starterLayerFormats     | Array<[LFO](#Layer%20Format%20Object)> |        `[]`         | This is an array `[]` containing one or more [LFO objects](#Layer%20Format%20Object). Control layers that will be automatically created as the program runs.                                                                                                               |
+| groupLayer              |    [LFO](#Layer-Format-Object)     | `{ name: "Types" }` | This [LFO object](#Layer-Format-Object) will control how the folder layer is formatted. If it have no name, it will use the default one. If a property is not included, it will use default ones from [Common Properties](#Common-Properties).                       |
+| defaultTextFormat       |    [LFO](#Layer-Format-Object)     |        `{}`         | This [LFO object](#Layer-Format-Object) will control how the text will be formatted as default. If a property is not included, it will use default ones from [Common Properties](#Common-Properties) and [Text Properties](#Text-Properties).                      |
+| customTextFormats       | Array<[LFO](#Layer-Format-Object)> |        `[]`         | This is an array `[]` containing one or more [LFO objects](#Layer-Format-Object). Control specific text formats to automatically be used.                                                                                                                              |
+| starterLayerFormats     | Array<[LFO](#Layer-Format-Object)> |        `[]`         | This is an array `[]` containing one or more [LFO objects](#Layer-Format-Object). Control layers that will be automatically created as the program runs.                                                                                                               |
 
 ## Layer Format Object
 
@@ -55,7 +55,7 @@ This can be used in `defaultTextFormat`, `customTextFormats`, `starterLayerForma
 | visible                 | boolean |      `true`      | If the layer will be visible or not.                                                                                                      |
 | opacity                 | number  |      `100`       | Layer opacity. Range from 0 to 100.                                                                                                       |
 | grouped                 | boolean |     `false`      | Layer clipping mask. **Don't work on folders.**                                                                                           |
-| blendMode               | number  |       `""`       | Layer blend mode. See [Blend Mode Options](#Blend%20Mode%20Options) for options. Omit, or use a blank string `""` to not change anything. |
+| blendMode               | number  |       `""`       | Layer blend mode. See [Blend Mode Options](#Blend-Mode-Options) for options. Omit, or use a blank string `""` to not change anything. |
 | allLocked               | boolean |     `false`      | Completely block settings and contents of the layer. Will deactivate all 3 below.                                                         |
 | transparentPixelsLocked | boolean |     `false`      | Edit only opaque portions of the layer.                                                                                                   |
 | pixelsLocked            | boolean |     `false`      | Pixels can't be edited (with a Paint Brush for example).                                                                                  |
@@ -70,8 +70,8 @@ Can only be used in `defaultTextFormat` and `customTextFormats` from the configu
 | lineIdentifierPrefix | string  |  `""`   | Can only be used in `customTextFormats` and is **Obligatory**. Omit, or use a blank string `""` to **DEACTIVATE THIS OBJECT ENTIRELY**. Identifies the type of formatting to use in a line of text. Will be ignored if `ignoreCustomWith` identifier was found before this. |
 | size                 | integer |   `0`   | Font size. Omit, or use a zero `0` to not change anything.                                                                                                                                                                                                                  |
 | font                 | string  |  `""`   | Font name. Omit, or use a blank string `""` to not change anything.                                                                                                                                                                                                         |
-| justification        | string  |  `""`   | Text justification. See [Justification Options](#Justification%20Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                                                             |
-| language             | string  |  `""`   | Text language, useful for auto-wrapping. See [Language Options](#Language%20Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                                                  |
+| justification        | string  |  `""`   | Text justification. See [Justification Options](#Justification-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                                                             |
+| language             | string  |  `""`   | Text language, useful for auto-wrapping. See [Language Options](#Language-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                                                  |
 | boxText              | boolean | `false` | If true, a TextBox will be used instead of a PointText.                                                                                                                                                                                                                     |
 
 ### Starter Layer Properties
