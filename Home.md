@@ -76,6 +76,7 @@ Can only be used in `defaultTextFormat` and `customTextFormats` from the configu
 | justification        | string  |  `""`   | Text justification. See [Justification Options](#Justification-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                      |
 | language             | string  |  `""`   | Text language, useful for auto-wrapping. See [Language Options](#Language-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                           |
 | antiAlias            | string  |  `""`   | Method used to smooth text edges. See [Anti Alias Options](#Anti-Alias-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                              |
+| capitalization       | string  |  `""`   | Force a capitalization method. [Capitalization Options](#Anti-Alias-Options) for options. Omit, or use a blank string `""` to not change anything.                                                                                 |
 
 ### Starter Layer Properties
 
@@ -154,6 +155,12 @@ Can only be used in `starterLayerFormats` from the configuration file.
 - SMOOTH
 - CRISP
 - STRONG
+
+### Capitalization Options
+
+- NORMAL
+- ALLCAPS
+- SMALLCAPS
 
 ### Example Configuration File
 
