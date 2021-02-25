@@ -30,7 +30,6 @@ The configuration file is a `JSON` file, used in the program to save external us
 | :----------------------- | :--------------------------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | pageIdentifierPrefix     |               string               |       `">>"`        | Used in the beginning of a line text (ignoring spaces), to identify a new page. A blank string `""` will deactivate this.                                                                                                                                                  |
 | pageIdentifierSuffix     |               string               |        `""`         | Used in the end of a line text (ignoring spaces), to identify a new page. A blank string `""` will deactivate this.                                                                                                                                                        |
-| ignorePageNumber         |              boolean               |       `true`        | This will make the program _read_ the number between `pageIdentifierPrefix` and `pageIdentifierSuffix` (ignoring spaces) and try to find a file with the correspondent number to use.                                                                                      |
 | prioritizePSD            |              boolean               |       `false`       | When ambiguous files are selected _(Example: `01.png` and `1.psd`)_, we select the file to use based on a list of priorities based on file extensions: `'.png', '.jpg', '.jpeg', '.psd', '.psb'`. When `prioritizePSD` is _true_, we will prioritize the PSD and PSB files |
 | selectAllFiles           |              boolean               |       `false`       | Instead of selecting a folder containing files, select all files you want, including the text file.                                                                                                                                                                        |
 | alwaysCreateGroup        |              boolean               |       `false`       | If this is true, it will **ALWAYS** create a folder by the name in [groupLayer.name](#Main-Properties). If false, it will create only if it doesn't exists yet.                                                                                                            |
@@ -174,7 +173,6 @@ This is a commented configuration file as example. **But remember, `.JSON` files
 
   pageIdentifierPrefix: "[",
   pageIdentifierSuffix: "]",
-  ignorePageNumber: false, // This will ignore the number inside identifiers
     // This example will identify lines like:
     // [1]
     // [02]
